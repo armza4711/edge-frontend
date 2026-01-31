@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Polymarket Edge</title>
+</head>
+<body style="text-align:center;font-family:sans-serif;margin-top:60px;">
+  <h1>Polymarket Edge Checker</h1>
+  <button onclick="check()">Check Now</button>
+  <h2 id="out"></h2>
+
+<script>
+async function check() {
+  const res = await fetch('https://edge-backend-ychi.onrender.com/check');
+  const data = await res.json();
+
+  document.getElementById('out').innerHTML =
+    `Leader: ${data.leader}<br>
+     Gap: ${data.gapPercent}%<br>
+     Odds: ${data.polymarketOdds}%<br>
+     <b>${data.decision}</b>`;
+}
+</script>
+</body>
+</html>
